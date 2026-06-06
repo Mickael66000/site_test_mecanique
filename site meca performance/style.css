@@ -1,0 +1,181 @@
+/*REGLAGE GENERAUX*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* LE SÉPARATEUR DE SECTION UNIVERSEL */
+.separateur {
+    width: 150px;              /* Un poil plus large */
+    height: 3px;               /* ◄ Épaisseur parfaite : se remarque sans être lourde */
+    background-color: #555555; /* ◄ Gris plus clair et qualitatif pour bien ressortir */
+    border-radius: 2px;        /* Arrondit très légèrement les bords du trait pour un effet pro */
+    margin: 10px auto;         /* Un peu plus d'espace pour laisser respirer les sections */
+    border: none;
+}
+
+/* 1.EN TETE */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #050505;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: #ffcc00;
+}
+
+/* 2.DESIGN DE LA VOITURE DE FOND */
+
+.hero-section {
+    position: relative;
+    height: 70vh;
+    background-image: url('view-3d-car-model.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover; /* Prend toute la largeur proprement */
+}
+
+/* 2. C'est ce bloc interne qui va centrer et empiler ton texte proprement */
+.hero-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    /* ON FORCE LE BLOC A PRENDRE TOUT L'ESPACE DE LA VOITURE */
+    width: 100%;
+    height: 100%;
+    
+    /* ON RE-ACTIVE LE FLEXBOX UNIQUEMENT ICI POUR LE TEXTE */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centre verticalement (haut/bas) */
+    align-items: center;     /* Centre horizontalement (gauche/droite) */
+    text-align: center;      /* Aligne le texte au milieu */
+    
+    /* Petit dégradé sombre pour que le texte blanc ressorte bien */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)); 
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.titre-jaune {
+    color: #ffcc00;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+}
+
+.prestations-liste {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    color: #cccccc;
+}
+
+/*BOUTON CLIQUEABLE*/
+.btn-rdv {
+    display: inline-block;
+    background-color: #ffcc00;
+    color: #000000;
+    padding: 15px 35px;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-rdv:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ffcc00;
+}
+
+/* 3. SECTION ENGAGEMENTS (LE CONTENEUR) */
+.engagements-section {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Permet aux blocs de passer à la ligne sur téléphone */
+    gap: 25px; /* Espace de 25px entre chaque carte */
+    padding: 60px 20px;
+    background-color: #080808; /* Noir très profond, légèrement différent du pur noir */
+}
+
+/* LES CARTES INDIVIDUELLES */
+.engagement-card {
+    background-color: #121212; /* Gris foncé style carbone */
+    border: 1px solid #222; /* Bordure discrète */
+    border-radius: 8px; /* Angles légèrement arrondis */
+    padding: 30px 20px;
+    flex: 1;
+    min-width: 220px; /* Largeur minimale pour que le texte soit à l'aise */
+    max-width: 280px; /* Largeur maximale pour garder de belles proportions */
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EFFET AU SURVOL (QUAND ON PASSE LA SOURIS) */
+.engagement-card:hover {
+    transform: translateY(-10px); /* La carte monte de 10px */
+    border-color: #ffcc00; /* La bordure devient jaune néon */
+    box-shadow: 0 10px 20px rgba(255, 204, 0, 0.15); /* Petite lueur jaune en dessous */
+}
+
+/* LES ICÔNES (EMOJIS) */
+.engagement-card .icon {
+    font-size: 2.5rem; /* Icônes plus grandes */
+    margin-bottom: 15px;
+    display: inline-block;
+    color: #ffcc00;
+    transition: transform 0.3s ease;
+}
+
+/* Effet sur l'icône quand on survole la carte */
+.engagement-card:hover .icon {
+    transform: scale(1.15); /* L'icône grossit légèrement */
+}
+
+/* LES TITRES DES ENGAGEMENTS */
+.engagement-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+/* LE PETIT TEXTE EN DESSOUS */
+.engagement-card p {
+    font-size: 0.85rem;
+    color: #a0a0a0; /* Gris clair pour que le titre ressorte mieux */
+    font-weight: 400;
+}
+
